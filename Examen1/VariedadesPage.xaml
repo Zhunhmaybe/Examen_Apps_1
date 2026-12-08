@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:Examen1.Models"
+             x:Class="Examen1.VariedadesPage"
+             Title="Catálogo de Variedades">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20"
+                             Spacing="10"
+                             MaximumWidthRequest="480"
+                             MinimumWidthRequest="300"
+                             HorizontalOptions="Center">
+
+            <Label Text="Catálogo de Variedades"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center"
+                   Margin="0,0,0,8" />
+
+            <Label Text="Nombre" />
+            <Entry x:Name="NombreEntry" />
+
+            <Label Text="Color" />
+            <Entry x:Name="ColorEntry" />
+
+            <Label Text="Longitud Mínima (cm)" />
+            <Entry x:Name="MinEntry"
+                   Keyboard="Numeric" />
+
+            <Label Text="Longitud Máxima (cm)" />
+            <Entry x:Name="MaxEntry"
+                   Keyboard="Numeric" />
+
+            <Button Text="Agregar Variedad"
+                    Clicked="cmdAgregarVariedad_Clicked"
+                    Margin="0,6,0,0" />
+
+            <Label Text="Variedades registradas:"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   Margin="0,12,0,0" />
+
+            <CollectionView x:Name="ListaVariedades"
+                            HeightRequest="220">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Variedad">
+                        <VerticalStackLayout Padding="8" Spacing="2">
+                            <Label Text="{Binding Resumen}"
+                                   FontSize="15" />
+                        </VerticalStackLayout>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Button Text="Volver"
+                    HorizontalOptions="Center"
+                    Clicked="cmdVolver_Clicked" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

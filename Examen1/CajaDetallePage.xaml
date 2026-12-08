@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:Examen1.Models"
+             x:Class="Examen1.CajaDetallePage"
+             Title="Detalle de Caja">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20"
+                             Spacing="10"
+                             MaximumWidthRequest="480"
+                             MinimumWidthRequest="300"
+                             HorizontalOptions="Center">
+
+            <Label x:Name="lblTituloCaja"
+                   FontSize="22"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center" />
+
+            <Label x:Name="lblEstadoInfo"
+                   HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center" />
+
+            <Label x:Name="lblResumenTiempoReal"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center"
+                   Margin="0,4,0,6" />
+
+            <Label Text="Cliente" />
+            <Entry x:Name="ClienteEntry" />
+
+            <Label Text="Tipo de Caja" />
+            <Picker x:Name="TipoCajaPicker">
+                <Picker.Items>
+                    <x:String>QB</x:String>
+                    <x:String>HB</x:String>
+                </Picker.Items>
+            </Picker>
+
+            <Label Text="Código de Etiqueta" />
+            <Entry x:Name="CodigoEntry" />
+
+            <Grid x:Name="GridAccionesArmando"
+                  ColumnDefinitions="*,*"
+                  RowDefinitions="Auto,Auto"
+                  ColumnSpacing="10"
+                  RowSpacing="10"
+                  Margin="0,6,0,0">
+
+                <Button Grid.Row="0" Grid.Column="0"
+                        Text="Actualizar Caja"
+                        Clicked="cmdActualizarCaja_Clicked" />
+
+                <Button Grid.Row="0" Grid.Column="1"
+                        Text="Eliminar Caja"
+                        Clicked="cmdEliminarCaja_Clicked" />
+
+                <Button Grid.Row="1" Grid.Column="0"
+                        Text="Agregar Bonche"
+                        Clicked="cmdAgregarBonche_Clicked" />
+
+                <Button Grid.Row="1" Grid.Column="1"
+                        Text="Cerrar Caja"
+                        Clicked="cmdCerrarCaja_Clicked" />
+            </Grid>
+
+            <VerticalStackLayout x:Name="PanelReapertura"
+                                 Spacing="8"
+                                 Margin="0,6,0,0">
+                <Label Text="Motivo de reapertura (obligatorio para editar):" />
+                <Entry x:Name="MotivoReaperturaEntry" />
+                <Button Text="Reabrir Caja"
+                        Clicked="cmdReabrirCaja_Clicked" />
+            </VerticalStackLayout>
+
+            <Label Text="Bonches en esta caja (toca uno para editar):"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center"
+                   Margin="0,12,0,0" />
+
+            <CollectionView x:Name="ListaBonches"
+                            SelectionMode="Single"
+                            SelectionChanged="ListaBonches_SelectionChanged"
+                            HeightRequest="220">
+                <CollectionView.EmptyView>
+                    <Label Text="No hay bonches registrados en esta caja."
+                           HorizontalOptions="Center"
+                           Margin="0,10" />
+                </CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Bonche">
+                        <VerticalStackLayout Padding="8" Spacing="2">
+                            <Label Text="{Binding VariedadNombre}"
+                                   FontAttributes="Bold"
+                                   FontSize="16" />
+                            <Label Text="{Binding LineaDetalle}"
+                                   FontSize="13" />
+                            <Label Text="{Binding EstadoTexto}"
+                                   FontSize="12" />
+                        </VerticalStackLayout>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Button Text="Volver a Lista de Cajas"
+                    HorizontalOptions="Center"
+                    Margin="0,8,0,0"
+                    Clicked="cmdVolver_Clicked" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

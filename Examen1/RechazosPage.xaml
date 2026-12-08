@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:Examen1.Models"
+             x:Class="Examen1.RechazosPage"
+             Title="Reporte de Rechazos">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20"
+                             Spacing="12"
+                             MaximumWidthRequest="500"
+                             MinimumWidthRequest="300"
+                             HorizontalOptions="Center">
+
+            <Label Text="Reporte de Rechazos"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center" />
+
+            <Label x:Name="lblTotalRechazos"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center" />
+
+            <CollectionView x:Name="ListaRechazos"
+                            HeightRequest="380">
+                <CollectionView.EmptyView>
+                    <Label Text="No hay bonches rechazados registrados."
+                           HorizontalOptions="Center"
+                           Margin="0,16" />
+                </CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Bonche">
+                        <VerticalStackLayout Padding="8" Spacing="2">
+                            <Label Text="{Binding LineaRechazo}"
+                                   FontAttributes="Bold"
+                                   FontSize="14" />
+                            <Label Text="{Binding DetalleRechazo}"
+                                   FontSize="13" />
+                        </VerticalStackLayout>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Button Text="Volver"
+                    HorizontalOptions="Center"
+                    Clicked="cmdVolver_Clicked" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

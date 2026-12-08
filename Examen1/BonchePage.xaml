@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Examen1.BonchePage"
+             Title="Bonche">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20"
+                             Spacing="10"
+                             MaximumWidthRequest="460"
+                             MinimumWidthRequest="300"
+                             HorizontalOptions="Center">
+
+            <Label x:Name="lblTitulo"
+                   Text="Nuevo Bonche"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center"
+                   Margin="0,0,0,8" />
+
+            <Label x:Name="lblId" Text="Id" />
+            <Entry x:Name="IdEntry"
+                   IsReadOnly="True" />
+
+            <Label Text="Variedad" />
+            <Picker x:Name="VariedadPicker"
+                    ItemDisplayBinding="{Binding Resumen}" />
+
+            <Label Text="Bloque" />
+            <Entry x:Name="BloqueEntry" />
+
+            <Label Text="Cosechador" />
+            <Entry x:Name="CosechadorEntry" />
+
+            <Label Text="Longitud (cm)" />
+            <Entry x:Name="LongitudEntry"
+                   Keyboard="Numeric"
+                   TextChanged="LongitudEntry_TextChanged" />
+
+            <Label x:Name="lblTallosCalculados"
+                   Text="Tallos calculados: 25"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center" />
+
+            <HorizontalStackLayout Spacing="10"
+                                   HorizontalOptions="Center"
+                                   Margin="0,6,0,0">
+                <Label Text="Bonche rechazado"
+                       VerticalOptions="Center" />
+                <Switch x:Name="RechazadoSwitch"
+                        Toggled="RechazadoSwitch_Toggled" />
+            </HorizontalStackLayout>
+
+            <Label x:Name="lblCausa"
+                   Text="Causa de rechazo"
+                   IsVisible="False" />
+            <Entry x:Name="CausaEntry"
+                   IsVisible="False" />
+
+            <Grid ColumnDefinitions="*,*"
+                  RowDefinitions="Auto,Auto,Auto"
+                  ColumnSpacing="10"
+                  RowSpacing="10"
+                  Margin="0,10,0,0">
+
+                <Button x:Name="cmdGuardar"
+                        Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2"
+                        Text="Guardar Bonche"
+                        Clicked="cmdGuardar_Clicked" />
+
+                <Button x:Name="cmdActualizar"
+                        Grid.Row="1" Grid.Column="0"
+                        Text="Actualizar"
+                        Clicked="cmdActualizar_Clicked" />
+
+                <Button x:Name="cmdBorrar"
+                        Grid.Row="1" Grid.Column="1"
+                        Text="Borrar"
+                        Clicked="cmdBorrar_Clicked" />
+
+                <Button x:Name="cmdCancelar"
+                        Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2"
+                        Text="Cancelar"
+                        Clicked="cmdCancelar_Clicked" />
+            </Grid>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

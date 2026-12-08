@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:Examen1.Models"
+             x:Class="Examen1.MainPage"
+             Title="Lista de Cajas">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20"
+                             Spacing="10"
+                             MaximumWidthRequest="480"
+                             MinimumWidthRequest="300"
+                             HorizontalOptions="Center">
+
+            <Label Text="Empaque de Rosas - Cajas"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center"
+                   Margin="0,0,0,8" />
+
+            <Label Text="Cliente" />
+            <Entry x:Name="ClienteEntry" />
+
+            <Label Text="Tipo de Caja (QB max 4 / HB max 8)" />
+            <Picker x:Name="TipoCajaPicker">
+                <Picker.Items>
+                    <x:String>QB</x:String>
+                    <x:String>HB</x:String>
+                </Picker.Items>
+            </Picker>
+
+            <Label Text="Código de Etiqueta" />
+            <Entry x:Name="CodigoEntry" />
+
+            <Button x:Name="cmdCrearCaja"
+                    Text="Crear Caja"
+                    Clicked="cmdCrearCaja_Clicked"
+                    Margin="0,4,0,0" />
+
+            <Label Text="Cajas registradas (toca una para abrir su detalle):"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center"
+                   Margin="0,12,0,0" />
+
+            <CollectionView x:Name="ListaCajas"
+                            SelectionMode="Single"
+                            SelectionChanged="ListaCajas_SelectionChanged"
+                            HeightRequest="240">
+                <CollectionView.EmptyView>
+                    <Label Text="No hay cajas registradas todavía."
+                           HorizontalOptions="Center"
+                           Margin="0,10" />
+                </CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Caja">
+                        <VerticalStackLayout Padding="8" Spacing="2">
+                            <Label Text="{Binding CodigoEtiqueta}"
+                                   FontAttributes="Bold"
+                                   FontSize="16" />
+                            <Label Text="{Binding DetalleLista}"
+                                   FontSize="13" />
+                        </VerticalStackLayout>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Grid ColumnDefinitions="*,*"
+                  ColumnSpacing="10"
+                  Margin="0,8,0,0">
+                <Button Grid.Column="0"
+                        Text="Reporte de Rechazos"
+                        Clicked="cmdRechazos_Clicked" />
+                <Button Grid.Column="1"
+                        Text="Catálogo Variedades"
+                        Clicked="cmdVariedades_Clicked" />
+            </Grid>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
